@@ -1,0 +1,9 @@
+# tidyread Skill
+
+Skill 负责把用户的请求转换成 `tidyread` CLI 调用，解释阶段报告，展示停机原因，并保留人工抽查入口。
+
+文件操作必须由 Rust CLI 执行。Skill 不直接执行移动、删除或撤回操作，也不修改状态账。
+
+开始前运行 `tidyread doctor` 和 `tidyread probe`。正式整理前先用假资料验证配置和模型适配。
+
+无人值守运行需要配置 `apply.unattended: true`，并调用 `tidyread run --root PATH`。运行完成后打开 `review/index.html`，用 `tidyread review --index N --result support|reject|unclear` 记录人工结果，再执行 `tidyread review --finalize`。
