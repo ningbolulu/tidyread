@@ -1,0 +1,16 @@
+version: 1
+workspace: ~/tidyread-work
+scan:
+  roots: [~/Desktop, ~/Documents]
+  follow_symlinks: false
+model:
+  provider: openai_compat
+  base_url: https://api.example.com/v1
+  model: your-model-name
+  api_key_env: TIDYREAD_API_KEY
+  trusted_for_sensitive: false
+apply:
+  unattended: false
+  on_target_exists: refuse
+acceptance:
+  reviewer: human
