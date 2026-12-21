@@ -1,0 +1,16 @@
+version: 1
+workspace: ~/tidyread-work
+scan:
+  roots: [~/Desktop, ~/Documents]
+  follow_symlinks: false
+model:
+  provider: openai_compat
+  base_url: https://api.openai.com/v1
+  model: gpt-5.2-codex
+  api_key_env: OPENAI_API_KEY
+  trusted_for_sensitive: false
+apply:
+  unattended: false
+  on_target_exists: refuse
+acceptance:
+  reviewer: human
